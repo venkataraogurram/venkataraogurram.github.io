@@ -967,7 +967,7 @@
                             <span class="dot"></span>
                             <span class="duration">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                Nov 2024 — Present · 1 yr 8 mos
+                                Nov 2024 — Present<span class="js-tenure" data-start="2024-11"> · 2 yrs 1 mo</span>
                             </span>
                         </div>
                         <ul>
@@ -1412,6 +1412,18 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
         })();
+    </script>
+    <script>
+    // Tenure: whole months from start month to current month (Nov 2024 -> Dec 2026 = 2 yrs 1 mo)
+    document.querySelectorAll('.js-tenure').forEach(function (el) {
+        var p = el.dataset.start.split('-'), now = new Date();
+        var m = (now.getFullYear() - +p[0]) * 12 + (now.getMonth() + 1 - +p[1]);
+        if (m < 0) return;
+        var y = Math.floor(m / 12), r = m % 12, out = [];
+        if (y) out.push(y + (y === 1 ? ' yr' : ' yrs'));
+        if (r) out.push(r + (r === 1 ? ' mo' : ' mos'));
+        if (out.length) el.textContent = ' · ' + out.join(' ');
+    });
     </script>
 </body>
 </html>
